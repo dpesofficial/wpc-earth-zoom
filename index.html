@@ -397,7 +397,7 @@ try{if(window.THREE)world=makeWorld()}catch(e){console.warn("3D off:",e)}
 function makeWorld(){
   const C=THREE;
   const RD=new C.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});
-  let dpr=Math.min(devicePixelRatio,1.75);RD.setPixelRatio(dpr);RD.setClearColor(0,0);
+  let dpr=Math.min(devicePixelRatio,1.5);RD.setPixelRatio(dpr);RD.setClearColor(0,0);
   let W=1,H=1,office=null,dirty=false;
 
   /* ===== Scene 1: a dotted Earth drawn from hand-made continent shapes (no outside images) ===== */
@@ -638,7 +638,7 @@ function makeWorld(){
   function loop(t){if(!vis){running=false;return}
     const dt=lastT?t-lastT:16;lastT=t;f++;
     const d=tgt-P,moving=Math.abs(d)>1e-4;P=moving?P+d*(1-Math.pow(.89,Math.min(dt,50)/16.7)):tgt;if(moving||f<3)ui(P);
-    if(moving||f<3||dirty||(P<SW&&f%2===0)){dirty=false;draw(t)}
+    if(moving||f<3||dirty||(P<SW&&f%3===0)){dirty=false;draw(t)}
     fAvg=fAvg*.95+Math.min(dt,80)*.05;if(f>90&&fAvg>24&&dpr>1){dpr=Math.max(1,dpr-.5);RD.setPixelRatio(dpr);size();f=0;fAvg=16}
     requestAnimationFrame(loop)}
   new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis&&!running&&!R){running=true;lastT=0;requestAnimationFrame(loop)}}).observe(fly);
@@ -719,7 +719,7 @@ const C=THREE;
 let seed=7;const rn=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const cv=$("hb-cv");
 const RD=new C.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});
-let dpr=Math.min(devicePixelRatio,1.75),shadowsOn=false;RD.setPixelRatio(dpr);
+let dpr=Math.min(devicePixelRatio,1.5),shadowsOn=false;RD.setPixelRatio(dpr);
 RD.shadowMap.enabled=true;RD.shadowMap.type=C.PCFShadowMap;RD.shadowMap.autoUpdate=false;
 const S=new C.Scene();
 const cam=new C.PerspectiveCamera(34,1,.5,500);
@@ -1012,7 +1012,7 @@ function tune(dt){if(frames<60)return;fAvg=fAvg*.95+Math.min(dt,80)*.05;
 function loop(t){if(!vis){running=false;return}
   const dt=lastT?t-lastT:16;lastT=t;
   const tgt=heroProg(),moving=Math.abs(tgt-P)>1e-4;P+=(tgt-P)*(1-Math.pow(.915,Math.min(dt,50)/16.7));frames++;
-  if(moving||frames%2===0){dtS=Math.min(.1,(t-(lastA||t-16))/1000);lastA=t;draw(t)}
+  if(moving||frames%3===0){dtS=Math.min(.1,(t-(lastA||t-16))/1000);lastA=t;draw(t)}
   tune(dt);requestAnimationFrame(loop)}
 const start=()=>{if(running||R)return;running=true;lastT=0;requestAnimationFrame(loop)};
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)start()}).observe(hero);
@@ -1038,7 +1038,7 @@ let idleQ=Promise.resolve();
 const near=(el,fn)=>{if(R||!window.IntersectionObserver){fn();return}let done=false;const go=()=>{if(done)return;done=true;io.disconnect();fn()};
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))go()},{rootMargin:"120% 0px"});io.observe(el);
   addEventListener("wpc:idle",()=>{idleQ=idleQ.then(()=>new Promise(r=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{go();r()},{timeout:2000})))},{once:true})};
-const DPR=Math.min(devicePixelRatio,1.75),lerpK=(k,dt)=>1-Math.pow(1-k,Math.min(dt,50)/16.7);
+const DPR=Math.min(devicePixelRatio,1.5),lerpK=(k,dt)=>1-Math.pow(1-k,Math.min(dt,50)/16.7);
 
 /* ===== 1. Clients across Australia ===== */
 near($("clients"),()=>{
@@ -1112,7 +1112,7 @@ function frame(t){
   cam.position.set(tgtX+Math.sin(yaw)*rad,narrow?78:40,tgtZ+lz+Math.cos(yaw)*rad);cam.lookAt(tgtX,0,tgtZ+lz);
   if(W>900)cam.setViewOffset(W,H,-W*.13,0,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();
   RD.render(S,cam)}
-let lt=0,fc=0;function loop(t){if(!vis){run=false;return}const dt=lt?t-lt:16;lt=t;fc++;const tg=progOf(sec),mv=Math.abs(tg-P)>1e-4;if(!R)P+=(tg-P)*lerpK(.09,dt);if(mv||fc%2===0)frame(t);requestAnimationFrame(loop)}
+let lt=0,fc=0;function loop(t){if(!vis){run=false;return}const dt=lt?t-lt:16;lt=t;fc++;const tg=progOf(sec),mv=Math.abs(tg-P)>1e-4;if(!R)P+=(tg-P)*lerpK(.09,dt);if(mv||fc%3===0)frame(t);requestAnimationFrame(loop)}
 onScreen(sec,x=>{vis=x;if(x&&!run){run=true;lt=0;requestAnimationFrame(loop)}});
 show(0,1);if(R){P=1;frame(0);show(0,1)}else frame(0);
 });
