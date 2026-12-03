@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="dark">
 <title>WP Creative | Find Us in Sydney</title>
 <meta name="description" content="WordPress Agency for Marketing Teams. Fly from space to our Ultimo headquarters and see the WPO Framework.">
+<link rel="preload" href="assets/js/three.min.js" as="script">
 <link rel="preload" href="assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/kaushan-script-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,7 +91,7 @@ a{color:inherit}
 .jb{position:absolute;left:max(18px,calc((100% - var(--max))/2));right:max(18px,calc((100% - var(--max))/2));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:5;opacity:var(--oo,0);pointer-events:none}
 .jb.live{pointer-events:auto}
 .jb ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
-.jb ol::before,.jb ol::after{content:"";position:absolute;left:7px;right:7px;top:7px;height:1px;background:rgba(255,255,255,.18)}
+.jb ol::before,.jb ol::after{content:"";position:absolute;left:8px;right:8px;top:11px;height:1px;background:rgba(255,255,255,.18)}
 .jb ol::after{background:#f5b54a;transform:scaleX(var(--jp,0));transform-origin:left}
 .jb li{position:relative}
 .jb li:last-child{text-align:right}
@@ -225,7 +226,7 @@ a{color:inherit}
 @media(max-width:700px){.next{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 74px)}}
 @media(prefers-reduced-motion:reduce){.next{display:none}}
 footer{background:#05070f;border-top:1px solid rgba(245,181,74,.18);padding-top:24px;padding-bottom:30px;color:rgba(255,255,255,.6);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.rev{margin-top:.5em;font-size:.92em;color:rgba(255,255,255,.82)}.rev span{color:var(--orange);letter-spacing:.12em;margin-right:.35em}
+.rev{margin-top:.5em;font-size:.92em;color:rgba(255,255,255,.82)}.rev span{color:var(--orange);letter-spacing:.12em;margin-right:.35em;font-size:25px;line-height:1;vertical-align:-3px}
 </style>
 </head>
 <body>
@@ -349,7 +350,9 @@ footer{background:#05070f;border-top:1px solid rgba(245,181,74,.18);padding-top:
 </main>
 <footer class="pad"><span>WP Creative · Ultimo, Sydney NSW 2007</span><a href="https://www.wpcreative.com.au/">wpcreative.com.au</a></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- three.js r128 and its fat-line add-ons (MIT, Three.js Authors), served from this site -->
+<script src="assets/js/three.min.js"></script>
+<script src="assets/js/three-lines.js"></script>
 <script>
 (()=>{
 const R=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -368,7 +371,7 @@ const SW=.367,NS=6,LST=NS-1,DROP=.06;
 const GCAP=[[.23,.465],[.465,.7],[.7,.93]].map(r=>r.map(x=>x*SW));
 /* u: 0 at the first station, LST at the last, then a short hold at the end */
 const jU=q=>q<DROP?-1:(q-DROP)/(1-DROP)*(LST+.6);
-const stationOf=q=>{const u=jU(q);if(u<0)return q>.03?0:-1;if(u>=LST-.08)return LST;return u%1<.46?Math.floor(u):-1};
+const stationOf=q=>{const u=jU(q);if(u<0)return q>.03?0:-1;if(u>=LST-.08)return LST;return u%1<.3?Math.floor(u):-1};
 const qOf=i=>i===0?DROP+.01:DROP+(i+.12)/(LST+.6)*(1-DROP);
 const jb=$("jb"),jbBtn=[...jb.querySelectorAll("button")];
 let capOn=-2,cardOn=-2,jbOn=-2;
@@ -461,6 +464,7 @@ function makeWorld(){
   const KTM=v3(85.3,27.7),SY=v3(SYD.lon,SYD.lat),arcP=[];const va=new C.Vector3(...SY),vb=new C.Vector3(...KTM),ang=va.angleTo(vb);
   for(let i=0;i<=80;i++){const t=i/80,v=va.clone().multiplyScalar(Math.sin((1-t)*ang)).add(vb.clone().multiplyScalar(Math.sin(t*ang))).divideScalar(Math.sin(ang)).normalize().multiplyScalar(1+.22*Math.sin(Math.PI*t));arcP.push(v)}
   const arcG=new C.BufferGeometry().setFromPoints(arcP),arcM=new C.LineBasicMaterial({color:0xf5b54a,transparent:true,opacity:.85,depthWrite:false});G.add(new C.Line(arcG,arcM));
+  const mk2=new C.Group();mk2.position.set(...v3(85.3,27.7,1.004));mk2.lookAt(0,0,0);G.add(mk2);const dot2=dotM.clone(),ring2=new C.Mesh(ringM.geometry,ringM.material.clone()),halo2=halo.clone();mk2.add(halo2,dot2,ring2);
   const runner=new C.Mesh(new C.SphereGeometry(.009,12,8),new C.MeshBasicMaterial({color:0xfff1d0,transparent:true}));G.add(runner);
   const orbit=new C.Group();orbit.rotation.set(1.18,0,.42);S.add(orbit);
   {const op=[];for(let i=0;i<=160;i++){const a=i/160*Math.PI*2;op.push(new C.Vector3(Math.cos(a)*1.42,Math.sin(a)*1.42,0))}orbit.add(new C.Line(new C.BufferGeometry().setFromPoints(op),new C.LineBasicMaterial({color:0xa8dbe1,transparent:true,opacity:.22,depthWrite:false})));
@@ -478,7 +482,7 @@ function makeWorld(){
 
   function globe(p,t){
     const g=cl(p/SW),turn=ease(cl(g/.42)),z=Math.pow(cl((g-.12)/.84),1.6);
-    const drift=R?0:22*Math.sin(t*.00011)*(1-turn);
+    const drift=R?0:22*Math.sin(t*.00011)*(e=>e*e*(3-2*e))(Math.min(1,t/2500))*(1-turn);
     G.rotation.set(lp(8,SYD.lat,turn)*Math.PI/180,-(lp(95,SYD.lon,turn)+drift)*Math.PI/180,0);
     const far=W/H<.9?4.4:3.2;
     cam.position.set(0,0,lp(far,1.16,1-Math.pow(1-z,3)));cam.lookAt(0,0,0);
@@ -486,9 +490,10 @@ function makeWorld(){
     dm.uniforms.sz.value=lp(2.7,2.3,z)*dpr;
     const pulse=(t*.0008)%1;ringM.scale.setScalar(1+pulse*1.6*(1-.8*z));ringM.material.opacity=(1-pulse)*.9;
     const ms=lp(1.6,.28,z);dotM.scale.setScalar(ms);ringM.scale.multiplyScalar(ms);halo.scale.setScalar(ms);
+    {const p2=(t*.0008+.5)%1,k=ms*.45*(1-cl(z*1.6))+1e-4;dot2.scale.setScalar(k);halo2.scale.setScalar(k);ring2.scale.setScalar(k*(1+p2*1.4));ring2.material.opacity=(1-p2)*.8*arcM.opacity/.85}
     const fade=1-cl(z*2.2);cnM.opacity=.3*fade;cnPM.opacity=fade;gxM.opacity=.09*fade;arcM.opacity=.85*(1-cl(z*1.6));
     orbM.forEach((m,i)=>m.opacity=(i===0?.22:i===1?.18:1)*fade);orbit.visible=fade>.01;orbit.rotation.z=.42+t*.00004;
-    const ra=(t*.00018)%1;sat.position.set(Math.cos(t*.0005)*1.42,Math.sin(t*.0005)*1.42,0);runner.position.copy(arcP[Math.floor(ra*80)]);runner.material.opacity=arcM.opacity;
+    const ra=(t*.00018)%1;sat.position.set(Math.cos(t*.0005)*1.42,Math.sin(t*.0005)*1.42,0);{const fi=ra*80,i0=Math.floor(fi)%arcP.length,i1=Math.min(i0+1,arcP.length-1);runner.position.lerpVectors(arcP[i0],arcP[i1],fi-Math.floor(fi))}runner.material.opacity=arcM.opacity;
     dm2.uniforms.sz.value=4.2*dpr*(1-.4*z);
     RD.render(S,cam);
   }
@@ -503,7 +508,8 @@ function makeWorld(){
     const GOLD=0xf5b54a,ORG=0xfe9a00,EGG=0xa8dbe1,OCN=0x3a7be0;
     /* every line goes into a bucket by colour and strength, then each bucket is one draw call */
     const bk={};
-    const seg=(c,o,a,b)=>{const k=c+"|"+o;(bk[k]||(bk[k]={c,o,a:[]})).a.push(a[0],a[1],a[2],b[0],b[1],b[2])};
+    let SK=-1;const stD=[0,1,2,3,4,5].map(()=>[]),sb=[0,1,2,3,4,5].map(()=>({})),stG=[0,1,2,3,4,5].map(()=>{const g=new C.Group();O.add(g);return g}),stM=[0,1,2,3,4,5].map(()=>[]);
+    const seg=(c,o,a,b)=>{const B=SK>=0?sb[SK]:bk,k=c+"|"+o;(B[k]||(B[k]={c,o,a:[]})).a.push(a[0],a[1],a[2],b[0],b[1],b[2])};
     const path=(c,o,pts,closed)=>{for(let i=0;i<pts.length-(closed?0:1);i++)seg(c,o,pts[i],pts[(i+1)%pts.length])};
     const boxE=(c,o,x0,x1,y0,y1,z0,z1)=>{const P=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
       [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>seg(c,o,P[i],P[j]))};
@@ -514,27 +520,32 @@ function makeWorld(){
     /* soft glowing orbs (the bokeh lights) */
     const glowT=tex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,240,210,1)");g.addColorStop(.18,"rgba(255,205,120,.85)");g.addColorStop(.45,"rgba(245,170,70,.22)");g.addColorStop(1,"rgba(245,170,70,0)");x.fillStyle=g;x.fillRect(0,0,w,h)});
     const orbM=new C.SpriteMaterial({map:glowT,transparent:true,depthWrite:false,blending:C.AdditiveBlending});
-    const orb=(x,y,z,s)=>{const o=new C.Sprite(orbM);o.position.set(x,y,z);o.scale.set(s,s,1);O.add(o);return o};
+    const som=[0,1,2,3,4,5].map(k=>{const m=orbM.clone();stM[k].push({m,o:1});return m});
+    const orb=(x,y,z,s)=>{const o=new C.Sprite(SK>=0?som[SK]:orbM);o.position.set(x,y,z);o.scale.set(s,s,1);(SK>=0?stG[SK]:O).add(o);return o};
 
-    /* track: two rails, sleepers, a faint grid on either side, lamp posts with orbs */
+    /* road: after the tower it zig-zags. Each stretch heads off at an angle and turns a corner between stations,
+       so the next station stays out of view until you round the bend */
     const Z0=60,Z1=-380;
-    /* after the tower the track bends gently left and right, so the ride flows */
-    /* after the tower the road sweeps off to the side (so it never hides behind the tower from above), with gentle bends along the way */
-    const sm=v=>v*v*(3-2*v),cx=z=>{if(z>-24)return 0;const d=-24-z,r=sm(cl(d/40));return r*(.42*d+4.5*Math.sin(d*Math.PI/60))};
-    const zl=(c,o,x,y,za,zb,st=2)=>{for(let z=za;z>zb;z-=st){const z2=Math.max(zb,z-st);seg(c,o,[x+cx(z),y,z],[x+cx(z2),y,z2])}};
-    /* the track itself glows: its own material lights up just ahead of you and sends pulses down the line as you scroll */
-    const tk=[],tz=(x,y,za,zb,st=1.2)=>{for(let z=za;z>zb;z-=st){const z2=Math.max(zb,z-st);tk.push(x+cx(z),y,z,x+cx(z2),y,z2)}};
-    tz(-2.4,0,Z0,Z1);tz(2.4,0,Z0,Z1);
-    for(let z=Z0;z>Z1;z-=4)tz(0,0,z,z-2,1);
-    tz(-2.1,0,Z0,Z1,2.4);tz(2.1,0,Z0,Z1,2.4);
-    for(let x=-70;x<=70;x+=3.5){if(Math.abs(x)<3.4)continue;zl(OCN,.22,x,0,Z0,Z1,7)}
-    for(let z=Z0;z>Z1;z-=3.5){seg(OCN,.16,[-70+cx(z),0,z],[-3+cx(z),0,z]);seg(OCN,.16,[3+cx(z),0,z],[70+cx(z),0,z])}
-    for(let z=-24;z>Z1;z-=18)[-4.5,4.5].forEach(x=>{const X=x+cx(z);seg(GOLD,.45,[X,0,z],[X,6,z]);seg(GOLD,.45,[X,6,z],[x*.82+cx(z),6,z]);orb(x*.82+cx(z),6,z,1.6)});
-    /* the city: wireframe blocks on both sides, faint */
-    for(let z=40;z>Z1;z-=9)[-1,1].forEach(sx=>{if(rnd()<.2)return;const x0=sx*(20+rnd()*40)+cx(z),w=5+rnd()*8,d=5+rnd()*7,h=5+rnd()*rnd()*40;
-      boxE(rnd()<.18?GOLD:EGG,rnd()<.18?.32:.16,x0-w/2,x0+w/2,0,h,z-d/2,z+d/2);
-      for(let y=4;y<h-1;y+=4)seg(EGG,.08,[x0-w/2,y,z+d/2],[x0+w/2,y,z+d/2])});
-
+    const sm=v=>v*v*(3-2*v),RK=.75,RT=[0],RS=[0];
+    for(let i=1;i<=1000;i++){const d=i*.5,sl=RK*Math.sin(Math.PI*(d-6)/45)*sm(cl(d/14));RS.push(sl);RT.push(RT[i-1]+sl*.5)}
+    const rd=z=>{const d=Math.max(0,-24-z)*2,i=Math.min(999,Math.floor(d)),f=Math.min(1,d-i);return[RT[i]+(RT[i+1]-RT[i])*f,RS[i]+(RS[i+1]-RS[i])*f]};
+    const cx=z=>rd(z)[0];
+    /* a point beside the road: o units to the right of the centre line (negative = left) */
+    const RP=(z,o)=>{const[x,s]=rd(z),n=Math.hypot(1,s);return[x+o/n,z+o*s/n]};
+    const nrm=z=>{const s=rd(z)[1],n=Math.hypot(1,s);return[1/n,s/n]};
+    /* road lines are thin ribbons on the ground with soft edges, so they stay crisp at any angle */
+    const rb={p:[],n:[],sd:[],w:[]};
+    const rib=(o,w,za,zb,st)=>{for(let z=za;z>zb;z-=st){const z2=Math.max(zb,z-st),A=RP(z,o),B=RP(z2,o),na=nrm(z),nb=nrm(z2);
+      [[A,na,-1],[A,na,1],[B,nb,-1],[A,na,1],[B,nb,1],[B,nb,-1]].forEach(([q,nn,sd])=>{rb.p.push(q[0],0.02,q[1]);rb.n.push(nn[0],nn[1]);rb.sd.push(sd);rb.w.push(w)})}};
+    rib(-2.4,.022,Z0,Z1,1.2);rib(2.4,.022,Z0,Z1,1.2);rib(-2.05,.014,Z0,Z1,1.6);rib(2.05,.014,Z0,Z1,1.6);
+    for(let z=Z0;z>Z1;z-=4)rib(0,.026,z,z-2,1);
+    /* ground grid: straight, with a gap where the road runs */
+    const offRoad=(x,z)=>{const[c,s]=rd(z);return Math.abs(x-c)/Math.hypot(1,s)>3.4};
+    for(let x=-70;x<=150;x+=3.5)for(let z=Z0;z>Z1;z-=3.5){if(offRoad(x,z-1.75))seg(OCN,.2,[x,0,z],[x,0,z-3.5])}
+    for(let z=Z0;z>Z1;z-=3.5)for(let x=-70;x<150;x+=3.5){if(offRoad(x+1.75,z))seg(OCN,.15,[x,0,z],[x+3.5,0,z])}
+    /* lamp posts along both sides */
+    for(let z=-24;z>Z1;z-=16)[-4.5,4.5].forEach(o=>{const[X,Z]=RP(z,o),[X2,Z2]=RP(z,o*.82);seg(GOLD,.45,[X,0,Z],[X,6,Z]);seg(GOLD,.45,[X,6,Z],[X2,6,Z2]);orb(X2,6,Z2,1.6)});
+    SK=0;
     /* station 1: the WP Creative building, drawn in gold, with the real logo glowing on the sign */
     /* a tall tower: podium, shaft, setback crown and a spire */
     const tw=(x0,x1,z0,z1,y0,y1,fl,mu,o)=>{boxE(GOLD,o,x0,x1,y0,y1,z0,z1);
@@ -557,9 +568,10 @@ function makeWorld(){
     const lg2=new C.Mesh(new C.PlaneGeometry(9.6,2.5),logoM);lg2.position.set(0,105.6,-4.9);O.add(lg2);
 
     /* stations 2 to 6 stand to the right of the track; the camera stops beside each one */
-    const ZS=[26,-60,-120,-180,-240,-300];
-    const LK=[[0,15,0],[10,4.4,-76],[10,4.6,-136],[10,4.8,-196],[10,4.2,-256],[10,4.6,-316]].map(([x,y,z])=>[x+cx(z),y,z]);
+    const ZS=[26,-50,-95,-140,-185,-230];
+    const LK=[[0,15,0],...[1,2,3,4,5].map(i=>{const[x,z]=RP(ZS[i]-16,10);return[x,[4.4,4.6,4.8,4.2,4.6][i-1],z]})];
     const F=i=>frame(LK[i][0],LK[i][2],Math.atan2(cx(ZS[i])-LK[i][0],ZS[i]-LK[i][2]));
+    SK=1;
     /* 2. get to know you: a website drawn as a wireframe */
     {const f=F(1);const r=(x0,y0,x1,y1,c=GOLD,o=.8)=>path(c,o,[f(x0,y0),f(x1,y0),f(x1,y1),f(x0,y1)],true);
       r(-5,1,5,7.6);r(-5,1,5,7.6,GOLD,.25);seg(GOLD,.6,f(-5,6.8),f(5,6.8));[-4.4,-3.9,-3.4].forEach(x=>path(GOLD,.7,ring(f,x,7.2,.16,0,Math.PI*2,12),false));
@@ -567,46 +579,63 @@ function makeWorld(){
       seg(GOLD,.5,f(-4.4,3.3),f(-.4,3.3));seg(GOLD,.5,f(-4.4,2.8),f(-1.6,2.8));r(-4.4,1.5,-2.4,2.2,ORG,1);
       path(GOLD,.25,[f(-5,1,-.6),f(5,1,-.6),f(5,7.6,-.6),f(-5,7.6,-.6)],true);[[-5,1],[5,1],[5,7.6],[-5,7.6]].forEach(([x,y])=>seg(GOLD,.2,f(x,y),f(x,y,-.6)));
       orb(...f(-3.4,1.85,.2),1.6)}
+    SK=2;
     /* 3. stabilise: a shield with a tick */
     {const f=F(2);const sh=[[-3.6,7.2],[0,8.3],[3.6,7.2],[3.6,4.6],[2.6,2.8],[0,1.1],[-2.6,2.8],[-3.6,4.6]];
       shape(GOLD,.9,f,sh,.7);shape(GOLD,.35,f,sh.map(([x,y])=>[x*.8,4.7+(y-4.7)*.8]),.3);
       path(ORG,1,[f(-1.5,4.7),f(-.3,3.5),f(1.9,6.1)],false);orb(...f(0,4.7,.3),3)}
+    SK=3;
     /* 4. diagnose: a magnifying glass over radar rings */
     {const f=F(3);path(GOLD,.9,ring(f,-.6,5.3,2.6),false);path(GOLD,.4,ring(f,-.6,5.3,2.25),false);path(EGG,.25,ring(f,-.6,5.3,2.6,0,Math.PI*2,48,-.5),false);
       const a=-Math.PI/4,hx=-.6+Math.cos(a)*2.6,hy=5.3+Math.sin(a)*2.6;seg(GOLD,.9,f(hx,hy),f(hx+2.6,hy-2.6));seg(GOLD,.9,f(hx+.35,hy+.2),f(hx+2.9,hy-2.3));
       [2.5,4.5,6.5].forEach((r,i)=>{const p=[];for(let k=0;k<=60;k++){const t=k/60*Math.PI*2;p.push([LK[3][0]+Math.cos(t)*r,.02,LK[3][2]+Math.sin(t)*r])}path(EGG,.3-i*.07,p,false)});
       seg(ORG,.9,f(-.6,5.3),f(.9,6.3));orb(...f(-.6,5.3,.2),2.4)}
+    SK=4;
     /* 5. optimise: a speed gauge, needle near the top */
     {const f=F(4),A0=Math.PI*1.1,A1=-Math.PI*.1;path(GOLD,.9,ring(f,0,2.6,4,A0,A1,60),false);path(ORG,1,ring(f,0,2.6,4.12,A0+(A1-A0)*.66,A1,24),false);
       for(let k=0;k<=12;k++){const t=A0+(A1-A0)*k/12;seg(k>7?ORG:GOLD,.7,f(Math.cos(t)*3.4,2.6+Math.sin(t)*3.4),f(Math.cos(t)*3.85,2.6+Math.sin(t)*3.85))}
       const n=A0+(A1-A0)*.86;seg(ORG,1,f(0,2.6),f(Math.cos(n)*3.3,2.6+Math.sin(n)*3.3));path(GOLD,.8,ring(f,0,2.6,.3,0,Math.PI*2,16),false);orb(...f(Math.cos(n)*3.3,2.6+Math.sin(n)*3.3,.2),1.8)}
+    SK=5;
     /* 6. scale: bars that climb, with an arrow */
     {const f=F(5);[[-4.4,1.6],[-2.2,3.1],[0,4.8],[2.2,7]].forEach(([x,h])=>{const q=[[x,0],[x+1.6,0],[x+1.6,h],[x,h]];shape(GOLD,.8,f,q,1.2);for(let y=1;y<h;y+=1)seg(GOLD,.18,f(x,y),f(x+1.6,y))});
       path(ORG,1,[f(-4.8,2.6),f(-1.4,4.6),f(.8,6.2),f(3.8,8.8)],false);path(ORG,1,[f(3.1,8.9),f(3.8,8.8),f(3.6,8.1)],false);orb(...f(3.8,8.8,.2),2.2)}
-    /* more detail: arches over the track, a dotted horizon, sky constellations, floating dust */
-    for(let z=4;z>Z1+20;z-=12){const r=3.4,c=cx(z),p=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;p.push([c+Math.cos(a)*r,3.2+Math.sin(a)*r*.75,z])}
-      path(GOLD,.32,p,false);seg(GOLD,.32,[c-r,0,z],[c-r,3.2,z]);seg(GOLD,.32,[c+r,0,z],[c+r,3.2,z]);
-      if((z/12|0)%2===0){const q=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;q.push([c+Math.cos(a)*(r+.25),3.2+Math.sin(a)*(r+.25)*.75,z])}path(GOLD,.14,q,false)}}
-    for(let a=0;a<180;a++){const t=a/180*Math.PI*2,r=150;if(a%2)seg(EGG,.12,[Math.cos(t)*r,.02,-150+Math.sin(t)*r],[Math.cos(t+.017)*r,.02,-150+Math.sin(t+.017)*r])}
+    /* one glowing gate over the road as you arrive at each station */
+    for(let i=1;i<=5;i++){SK=i;const z=ZS[i]+12,[c0,c1]=RP(z,0),[nx,nz]=nrm(z),r=3.4,P=(u,y)=>[c0+nx*u,y,c1+nz*u];
+      const p=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;p.push(P(Math.cos(a)*r,3.2+Math.sin(a)*r*.75))}path(GOLD,.5,p,false);seg(GOLD,.5,P(-r,0),P(-r,3.2));seg(GOLD,.5,P(r,0),P(r,3.2));
+      const q=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;q.push(P(Math.cos(a)*(r+.25),3.2+Math.sin(a)*(r+.25)*.75))}path(GOLD,.2,q,false)}
+    SK=-1;
+    /* the city: faint wireframe blocks, kept clear of the road and the stations */
+    for(let z=40;z>Z1;z-=9)[-1,1].forEach(sx=>{if(rnd()<.2)return;const[c,s]=rd(z),n=Math.hypot(1,s),x0=c+sx*(26+rnd()*40)*n,w=5+rnd()*8,d=5+rnd()*7,h=5+rnd()*rnd()*40;
+      if(LK.some(([lx,,lz])=>Math.hypot(lx-x0,lz-z)<18))return;
+      boxE(rnd()<.18?GOLD:EGG,rnd()<.18?.32:.16,x0-w/2,x0+w/2,0,h,z-d/2,z+d/2);
+      for(let y=4;y<h-1;y+=4)seg(EGG,.08,[x0-w/2,y,z+d/2],[x0+w/2,y,z+d/2])});
+    for(let a=0;a<180;a++){const t=a/180*Math.PI*2,r=170;if(a%2)seg(EGG,.12,[35+Math.cos(t)*r,.02,-150+Math.sin(t)*r],[35+Math.cos(t+.017)*r,.02,-150+Math.sin(t+.017)*r])}
     for(let k=0;k<26;k++){const x=(rnd()-.5)*260,y=40+rnd()*60,z=-rnd()*420,x2=x+(rnd()-.5)*30,y2=y+(rnd()-.5)*16,z2=z+(rnd()-.5)*30;seg(EGG,.1,[x,y,z],[x2,y2,z2]);orb(x,y,z,.9)}
-    {const dp=[];for(let k=0;k<900;k++)dp.push((rnd()-.5)*60,.5+rnd()*16,30-rnd()*420);const dg=new C.BufferGeometry();dg.setAttribute("position",new C.Float32BufferAttribute(dp,3));
+    {const dp=[];for(let k=0;k<900;k++){const z=30-rnd()*420;dp.push(cx(z)+(rnd()-.5)*60,.5+rnd()*16,z)}const dg=new C.BufferGeometry();dg.setAttribute("position",new C.Float32BufferAttribute(dp,3));
       O.add(new C.Points(dg,new C.PointsMaterial({color:GOLD,size:.09,transparent:true,opacity:.55,depthWrite:false,blending:C.AdditiveBlending})))}
     /* each landmark sits on a ground ring and has a slow orbit that turns as you scroll */
     const spin=[];
-    LK.slice(1).forEach(([x,,z],i)=>{const g=[];[3.2,5.2,7.6].forEach((r,k)=>{for(let a=0;a<64;a++){if(k===2&&a%2)continue;const t=a/64*Math.PI*2,t2=(a+1)/64*Math.PI*2;g.push(x+Math.cos(t)*r,.03,z+Math.sin(t)*r,x+Math.cos(t2)*r,.03,z+Math.sin(t2)*r)}});
-      const gg=new C.BufferGeometry();gg.setAttribute("position",new C.Float32BufferAttribute(g,3));O.add(new C.LineSegments(gg,new C.LineBasicMaterial({color:GOLD,transparent:true,opacity:.28,depthWrite:false,blending:C.AdditiveBlending})));
+    LK.slice(1).forEach(([x,,z],i)=>{SK=i+1;const g=[];[3.2,5.2,7.6].forEach((r,k)=>{for(let a=0;a<64;a++){if(k===2&&a%2)continue;const t=a/64*Math.PI*2,t2=(a+1)/64*Math.PI*2;g.push(x+Math.cos(t)*r,.03,z+Math.sin(t)*r,x+Math.cos(t2)*r,.03,z+Math.sin(t2)*r)}});
+      const gg=new C.BufferGeometry();gg.setAttribute("position",new C.Float32BufferAttribute(g,3));{const m=new C.LineBasicMaterial({color:GOLD,transparent:true,opacity:.28,depthWrite:false,blending:C.AdditiveBlending});stM[i+1].push({m,o:.28});stD[i+1].push({g:gg,n:g.length/6});stG[i+1].add(new C.LineSegments(gg,m))}
       const o=[];for(let a=0;a<96;a++){const t=a/96*Math.PI*2,t2=(a+1)/96*Math.PI*2;o.push(Math.cos(t)*6.2,Math.sin(t)*6.2,0,Math.cos(t2)*6.2,Math.sin(t2)*6.2,0)}
       for(let a=0;a<12;a++){const t=a/12*Math.PI*2;o.push(Math.cos(t)*5.9,Math.sin(t)*5.9,0,Math.cos(t)*6.5,Math.sin(t)*6.5,0)}
       const og=new C.BufferGeometry();og.setAttribute("position",new C.Float32BufferAttribute(o,3));
-      const ring=new C.LineSegments(og,new C.LineBasicMaterial({color:EGG,transparent:true,opacity:.3,depthWrite:false,blending:C.AdditiveBlending}));
-      const piv=new C.Group();piv.position.set(x,4.6,z);piv.rotation.y=Math.atan2(-x,ZS[i+1]-z);piv.add(ring);O.add(piv);
-      const sat=orb(0,0,0,1.1);O.remove(sat);ring.add(sat);sat.position.set(6.2,0,0);spin.push(ring)});
+      const rm=new C.LineBasicMaterial({color:EGG,transparent:true,opacity:.3,depthWrite:false,blending:C.AdditiveBlending});stM[i+1].push({m:rm,o:.3});stD[i+1].push({g:og,n:o.length/6});const ring=new C.LineSegments(og,rm);
+      const piv=new C.Group();piv.position.set(x,4.6,z);piv.rotation.y=Math.atan2(cx(ZS[i+1])-x,ZS[i+1]-z);piv.add(ring);stG[i+1].add(piv);
+      const sat=orb(0,0,0,1.1);sat.parent.remove(sat);ring.add(sat);sat.position.set(6.2,0,0);spin.push(ring)});SK=-1;
 
-    const tkU={cz:{value:ZS[0]},t:{value:0}};
-    {const g=new C.BufferGeometry();g.setAttribute("position",new C.Float32BufferAttribute(tk,3));
-      O.add(new C.LineSegments(g,new C.ShaderMaterial({uniforms:tkU,transparent:true,depthWrite:false,blending:C.AdditiveBlending,
-        vertexShader:"varying float z;varying float h;void main(){z=position.z;h=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-        fragmentShader:"uniform float cz,t;varying float z;varying float h;void main(){float d=cz-z;float near=exp(-pow((d-14.)/22.,2.));float pulse=pow(.5+.5*sin(d*.32-t*.0035),10.)*smoothstep(-4.,6.,d)*exp(-d/90.);float a=.55+near*.9+pulse*.85;gl_FragColor=vec4(mix(vec3(.96,.71,.29),vec3(1.,.93,.75),near*.6+pulse*.4),a);}"})))}
+    const tkU={cz:{value:ZS[0]},t:{value:0},rz:{value:ZS[0]}};
+    {const g=new C.BufferGeometry();g.setAttribute("position",new C.Float32BufferAttribute(rb.p,3));g.setAttribute("nr",new C.Float32BufferAttribute(rb.n,2));g.setAttribute("sd",new C.Float32BufferAttribute(rb.sd,1));g.setAttribute("wd",new C.Float32BufferAttribute(rb.w,1));
+      const road=new C.Mesh(g,new C.ShaderMaterial({uniforms:tkU,transparent:true,depthWrite:false,blending:C.AdditiveBlending,side:C.DoubleSide,extensions:{derivatives:true},
+        vertexShader:"attribute vec2 nr;attribute float sd;attribute float wd;varying float vs;varying float vz;varying float vd;varying float vk;void main(){vec3 p=position;float dist=distance(p,cameraPosition);float hw=max(wd,dist*.0016);vk=1.;vec3 T=vec3(nr.y,0.,-nr.x);vec3 S=normalize(cross(T,normalize(cameraPosition-p)));p+=S*sd*hw;vs=sd;vz=p.z;vd=dist;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}",
+        fragmentShader:"uniform float cz,t,rz;varying float vs;varying float vz;varying float vd;varying float vk;void main(){float aa=fwidth(vs);float e=1.-smoothstep(1.-aa,1.,abs(vs));float d=cz-vz;float near=exp(-pow((d-14.)/22.,2.));float pulse=pow(.5+.5*sin(d*.32-t*.0035),10.)*smoothstep(-4.,6.,d)*exp(-d/90.);float fr=1.-.88*smoothstep(35.,120.,d);float tip=exp(-pow((vz-rz-1.5)/2.5,2.));float a=((.6*fr+near*1.1+pulse*.9*fr)*smoothstep(rz,rz+5.,vz)+tip*1.2)*e;if(vz<rz-1.)discard;if(a<.003)discard;gl_FragColor=vec4(mix(vec3(.96,.71,.29),vec3(1.,.93,.75),near*.6+pulse*.4),a);}"}));
+      road.frustumCulled=false;O.add(road)}
+    /* station lines: real 2-3px lines with smooth edges (fat lines), so the station you are at looks sharp */
+    const fat=!!(C.LineSegments2&&C.LineMaterial&&C.LineSegmentsGeometry),lmats=[];
+    sb.forEach((B,k)=>Object.values(B).forEach(b=>{let obj,m;
+      if(fat){const A=b.a,P=[];for(let j=0;j<A.length;j+=6){const L=Math.hypot(A[j+3]-A[j],A[j+4]-A[j+1],A[j+5]-A[j+2]),N=k?Math.max(1,Math.ceil(L/.12)):1;for(let q=0;q<N;q++){const f0=q/N,f1=(q+1)/N;for(const f of[f0,f1]){let X=A[j]+(A[j+3]-A[j])*f,Y=A[j+1]+(A[j+4]-A[j+1])*f,Z=A[j+2]+(A[j+5]-A[j+2])*f;if(k){const[lx,ly,lz]=LK[k];if(Y>.3&&Math.hypot(X-lx,Z-lz)<8){X=lx+(X-lx)*.85;Y=ly+(Y-ly)*.85;Z=lz+(Z-lz)*.85}}P.push(X,Y,Z)}}}const g=new C.LineSegmentsGeometry().setPositions(P);stD[k].push({g,n:P.length/6,fat:1});m=new C.LineMaterial({color:b.c,linewidth:b.o>=.6?2.4:b.o>=.3?1.7:1.2,transparent:true,opacity:b.o,depthWrite:false,fog:true});m.blending=C.AdditiveBlending;lmats.push(m);obj=new C.LineSegments2(g,m)}
+      else{const g=new C.BufferGeometry();g.setAttribute("position",new C.Float32BufferAttribute(b.a,3));m=new C.LineBasicMaterial({color:b.c,transparent:true,opacity:b.o,depthWrite:false,blending:C.AdditiveBlending});obj=new C.LineSegments(g,m)}
+      stM[k].push({m,o:b.o});stG[k].add(obj)}));
     Object.values(bk).forEach(b=>{const g=new C.BufferGeometry();g.setAttribute("position",new C.Float32BufferAttribute(b.a,3));
       O.add(new C.LineSegments(g,new C.LineBasicMaterial({color:b.c,transparent:true,opacity:b.o,depthWrite:false,blending:C.AdditiveBlending})))});
 
@@ -616,14 +645,23 @@ function makeWorld(){
       const narrow=W/H<.9,u=jU(q);let pos,look;
       if(u<0){const t=ease(q/DROP);pos=[0,lp(120,2.3,t),lp(80,ZS[0],t)];look=[0,lp(118,LK[0][1],t),lp(-11,0,t)]}
       else if(u>=LST){pos=[cx(ZS[LST]),2.3,ZS[LST]];look=LK[LST]}
-      else{const i=Math.floor(u),m=ease(cl((u-i-.46)/.54)),zc=lp(ZS[i],ZS[i+1],m),fw=[cx(zc-28),2.6,zc-28];
+      else{const i=Math.floor(u),m=ease(cl((u-i-.22)/.78)),zc=lp(ZS[i],ZS[i+1],.06*sm(cl((u-i)/.22))+.94*m),fw=[cx(zc-18),2.6,zc-18];
         pos=[cx(zc),2.3,zc];look=m<.5?V(LK[i],fw,ease(m*2)):V(fw,LK[i+1],ease(m*2-1))}
-      tkU.cz.value=pos[2];tkU.t.value=performance.now();
+      const wt=[0,0,0,0,0,0];
+      if(u<0)wt[0]=1;else if(u>=LST)wt[LST]=1;else{const i=Math.floor(u),m=ease(cl((u-i-.22)/.78));wt[i]=1-sm(cl((m-.5)/.4));wt[i+1]=sm(cl((m-.12)/.4))}
+      const dr=[1,1,1,1,1,1];if(u>=0&&u<LST){const i=Math.floor(u),m=ease(cl((u-i-.22)/.78));dr[i+1]=cl((u-i-.3)/.6)}
+      stG.forEach((g,k)=>{const w=wt[k];g.visible=w>.004;if(!g.visible)return;stM[k].forEach(({m,o})=>m.opacity=o*w);
+        const p=dr[k];stD[k].forEach(d=>{const c=p>=1?d.n:Math.ceil(d.n*p);if(d.fat)d.g.instanceCount=c;else d.g.setDrawRange(0,c*2)});
+        g.children.forEach(o=>{if(o.isSprite)o.material.opacity=w*sm(cl((p-.7)/.3))})});
+      lmats.forEach(m=>m.resolution.set(W,H));
+      const fg=sm(cl(u/.5));O.fog.near=lp(200,35,fg);O.fog.far=lp(520,140,fg);
+      tkU.rz.value=u<0?lp(ZS[0]+10,ZS[0]-42,sm(cl(q/DROP))):u>=LST?ZS[LST]-42:(()=>{const i=Math.floor(u);return lp(ZS[i]-42,ZS[i+1]-42,sm(cl((u-i-.08)/.45)))})();tkU.cz.value=pos[2];tkU.t.value=performance.now();
       if(narrow)look=[look[0],look[1]+.4,look[2]];
-      spin.forEach((r,i)=>{r.rotation.x=q*6+i;r.rotation.z=q*3});
+      const tn=performance.now()*.001;spin.forEach((r,i)=>{r.rotation.z=tn*(.18+.04*i)*(i%2?-1:1);r.rotation.x=Math.sin(tn*.5+i)*.22;r.scale.setScalar(1+.035*Math.sin(tn*1.1+i*1.7))});
       P0.set(...pos);L0.set(...look);oc.position.copy(P0);oc.lookAt(L0);
       oc.fov=narrow?68:55;
-      const off=W>900&&u>=0?-W*.17:0;if(off)oc.setViewOffset(W,H,off,0,W,H);else oc.clearViewOffset();
+      /* shift the view right to make room for the text, easing in during the drop instead of jumping at the end of it */
+      const ok=u>=0?1:sm(cl((q/DROP-.45)/.55)),off=W>900?-W*.17*ok:0;if(off)oc.setViewOffset(W,H,off,0,W,H);else oc.clearViewOffset();
       oc.aspect=W/H;oc.updateProjectionMatrix();
       RD.render(O,oc);
     }
@@ -633,16 +671,16 @@ function makeWorld(){
   const size=()=>{W=cv.clientWidth||1;H=cv.clientHeight||1;RD.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};
   const draw=t=>{if(P<SW)globe(P,t);else{if(!office)office=buildOffice();office.apply(cl((P-SW)/(1-SW)))}};
   /* render only while the stage is on screen; idle frames at half rate on the globe, none in the office */
-  let P=R?1:0,tgt=P,vis=false,running=false,f=0,fAvg=16,lastT=0;
-  new ResizeObserver(()=>{size();draw(performance.now())}).observe(cv);size();
+  let P=R?1:0,tgt=P,vis=false,running=false,f=0,fAvg=16,lastT=0,gT=0;
+  new ResizeObserver(()=>{size();draw(gT)}).observe(cv);size();
   function loop(t){if(!vis){running=false;return}
-    const dt=lastT?t-lastT:16;lastT=t;f++;
+    const dt=lastT?t-lastT:16;lastT=t;f++;gT+=Math.min(dt,20);
     const d=tgt-P,moving=Math.abs(d)>1e-4;P=moving?P+d*(1-Math.pow(.89,Math.min(dt,50)/16.7)):tgt;if(moving||f<3)ui(P);
-    if(moving||f<3||dirty||(P<SW&&f%3===0)){dirty=false;draw(t)}
+    if(moving||f<3||dirty||P<SW){dirty=false;draw(gT)}
     fAvg=fAvg*.95+Math.min(dt,80)*.05;if(f>90&&fAvg>24&&dpr>1){dpr=Math.max(1,dpr-.5);RD.setPixelRatio(dpr);size();f=0;fAvg=16}
     requestAnimationFrame(loop)}
   new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis&&!running&&!R){running=true;lastT=0;requestAnimationFrame(loop)}}).observe(fly);
-  draw(performance.now());cv.classList.add("ready");
+  draw(gT);cv.classList.add("ready");
   /* build the line world while the visitor reads the hero, so the switch has no stall */
     const idle=window.requestIdleCallback||(f=>setTimeout(f,300));
     if(!R)(window.fontsReady||Promise.resolve()).then(()=>idle(()=>{if(!office)office=buildOffice()},{timeout:2500}));
@@ -710,7 +748,7 @@ function heroFallback(){const p=R?1:heroProg();heroUI(p,Math.round(cl((p-.07)/.3
 let has3D=false;
 const boot3D=()=>{if(has3D)return;try{if(window.THREE)has3D=build3D()}catch(err){console.warn("3D build off:",err);has3D=false}redraw()};
 if(R||!window.IntersectionObserver)boot3D();else{const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();boot3D()}},{rootMargin:"150% 0px"});io.observe(hero);
-  const idle=window.requestIdleCallback||(f=>setTimeout(f,400));(window.fontsReady||Promise.resolve()).then(()=>setTimeout(()=>idle(()=>{io.disconnect();boot3D();window.dispatchEvent(new Event("wpc:idle"))},{timeout:3000}),1600))}
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,400));(window.fontsReady||Promise.resolve()).then(()=>setTimeout(()=>{io.disconnect();boot3D();setTimeout(()=>window.dispatchEvent(new Event("wpc:idle")),50)},60))}
 redraw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
 
@@ -1161,7 +1199,7 @@ const nm=$("w-name"),inf=$("w-info"),lk=$("w-link"),idx=$("w-i"),meta=$("w-meta"
 function setP(i){if(i===cur)return;const first=cur<0;cur=i;const w=WORK[i];idx.textContent=String(i+1).padStart(2,"0");
   const put=()=>{nm.textContent=w[0];inf.textContent=`${w[1]} · ${w[2]}`;lk.href=meta.href=`${CS}${w[3]}/`;meta.setAttribute("aria-label",`${w[0]} case study, opens in a new tab`);lk.setAttribute("aria-label",`View the ${w[0]} case study`);meta.classList.remove("sw")};
   if(first)put();else{meta.classList.add("sw");clearTimeout(setP.t);setP.t=setTimeout(put,220)}}
-function size(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;RD.setSize(W,H,false);cam.aspect=W/H;const narrow=W/H<.9;cam.fov=narrow?40:30;cam.position.set(0,1.3,narrow?29:24.5);cam.lookAt(0,narrow?1.6:-.15,0);cam.updateProjectionMatrix();dirty=true}
+function size(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;RD.setSize(W,H,false);cam.aspect=W/H;const narrow=W/H<.9;cam.fov=narrow?40:30;cam.position.set(0,1.3,narrow?29:24.5);cam.lookAt(0,narrow?-2.2:-.65,0);cam.updateProjectionMatrix();dirty=true}
 new ResizeObserver(size).observe(cv);size();
 /* the ring loops forever: scrolling turns it once round, and drag, arrows and an idle drift add to that.
    off = turns added by drag, arrows and drift. Sv = where the ring is drawn, eased towards the target. */
