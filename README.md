@@ -12,9 +12,9 @@ Then open http://localhost:4333.
 
 ## Flow
 
-1. **Space hero.** A dotted Earth with a faint grid, city lights, an orbit ring, a Sydney to Kathmandu arc and star constellations.
+1. **Space hero.** A dotted Earth with a faint grid, city lights, an orbit ring, a Sydney to Kathmandu arc. The earth starts turning as soon as you scroll.
 2. **Zoom.** Earth turns to Sydney. Captions show for Australia, Sydney and Ultimo.
-3. **The client journey.** You drop down a 140-unit golden wireframe tower, then ride a track through six stations: Arrive, Get to know you, Stabilise, Diagnose, Optimise and Scale. Text only fades. A station bar shows where you are.
+3. **The client journey.** You drop down a 140-unit golden wireframe tower, then ride a track through six stations: Arrive, WPO Audit, Stabilise, Diagnose, Optimise and Scale. Text only fades. A station bar shows where you are.
 4. **How we build.** A building in golden edges goes up level by level.
 5. **Clients across Australia.** A 3D dotted map. Pins rise city by city with a card of client case studies: Sydney, Melbourne, Brisbane, Canberra, Adelaide, then Australia-wide.
 6. **Our work.** A ring of 13 curved site screens that loops forever. Scroll, drag (mouse or touch), use the arrows or the keyboard arrow keys. It also drifts on by itself when idle. Each links to its case study.
@@ -39,5 +39,6 @@ Then open http://localhost:4333.
 - Three.js r128 comes from cdnjs. The line world is built in the background while the hero shows, so the switch doesn't stall.
 - 3D draws only while on screen. In the line world it only draws while you scroll.
 - With reduced motion on, it shows the last station with all six station texts below it.
-- Brand assets in `assets/` come from the WPC OS brand kit. Publico Banner and Gellatio are licensed to WP Creative. Check the web licence before putting this on a public domain.
-- The address is shown as 89 Jones Street, Ultimo NSW 2007. Add the suite number once confirmed.
+- Fonts are open licence (SIL OFL): DM Serif Display, Kaushan Script and Inter. The licensed brand fonts are not in this repo.
+- All copy and case study figures come from wpcreative.com.au. Work images are from its case studies.
+- The address shows as Ultimo, Sydney NSW 2007. The site lists two different suite numbers, so none is shown.

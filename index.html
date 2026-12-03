@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>WP Creative | Find Us in Sydney</title>
-<meta name="description" content="Fly from space to WP Creative's Sydney studio in Ultimo, walk in the door and meet the Marketechs.">
-<link rel="preload" href="assets/fonts/PublicoBanner-Roman.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Gellatio.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="WordPress Agency for Marketing Teams. Fly from space to our Ultimo headquarters and see the WPO Framework.">
+<link rel="preload" href="assets/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/kaushan-script-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* hide text until the brand fonts are in, so there's no flash of the fallback font (gives up after 3 seconds) */
@@ -21,15 +21,15 @@ window.fontsReady=Promise.race([Promise.all(['400 1em "WPC Head"','1em "WPC Hand
 .top,.hero h1,.hero p,.cue{animation:fadeup .6s ease both}
 @keyframes fadeup{from{opacity:0}}
 /* WP Creative brand: Ocean leads, Midnight for depth, Sunset Orange for CTAs and one or two words */
-@font-face{font-family:"WPC Head";src:url(assets/fonts/PublicoBanner-Roman.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"WPC Hand";src:url(assets/fonts/Gellatio.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"WPC Head";src:url(assets/fonts/dm-serif-display-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"WPC Hand";src:url(assets/fonts/kaushan-script-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"WPC Inter";src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"WPC Inter";src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"WPC Inter";src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"WPC Inter";src:url(assets/fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   --ocean:#1a5ecb;--orange:#fe9a00;--midnight:#0e132e;--egg:#a8dbe1;--navy2:#141b3d;--paper:#f3f5f9;--green:#51b23a;
-  --head:"WPC Head","Publico Banner",Georgia,serif;--body:"WPC Inter",Inter,system-ui,sans-serif;--hand:"WPC Hand",cursive;
+  --head:"WPC Head",Georgia,serif;--body:"WPC Inter",Inter,system-ui,sans-serif;--hand:"WPC Hand",cursive;
   --max:1240px;
 }
 *{box-sizing:border-box}
@@ -52,7 +52,7 @@ a{color:inherit}
 .top .btn{padding:12px 18px;font-size:15px}
 
 /* ---------- Space, street, office: one long sticky stage ---------- */
-.fly{position:relative;height:1150vh}
+.fly{position:relative;height:1046vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#0b1640,#05081a 65%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
 #gl.ready{opacity:1;animation:fin 1.2s}
@@ -61,8 +61,9 @@ a{color:inherit}
 /* soft shade so text reads over the street and office */
 .shade{position:absolute;inset:0;pointer-events:none;opacity:var(--oo,0);background:linear-gradient(90deg,rgba(5,7,15,.75),rgba(5,7,15,0) 55%),linear-gradient(0deg,rgba(5,7,15,.7),rgba(5,7,15,0) 30%)}
 .hero{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% - var(--hy,0)*40px));opacity:calc(1 - var(--hy,0));z-index:3}
-.hero h1{font:400 clamp(44px,6.6vw,104px)/.98 var(--head);letter-spacing:-.02em;max-width:9.5em}
-.hero h1 .hand{display:inline-block;font-size:1.05em;line-height:.8;position:relative;top:.28em;margin:0 .06em 0 .02em}
+.hero h1{font:400 clamp(44px,6.6vw,104px)/.98 var(--head);letter-spacing:-.02em;max-width:10.6em}
+.hero h1 .nw{white-space:nowrap}@media(max-width:700px){.hero h1 .nw{white-space:normal}}.hero h1{padding-bottom:.18em}
+.hero h1 .hand{display:inline-block;font-size:1.05em;line-height:.8;position:relative;top:.2em;margin:0 .04em 0 -.14em}
 .hero p{margin-top:22px;font-size:clamp(17px,1.5vw,21px);max-width:28em;color:rgba(255,255,255,.8)}
 .cue{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:600 14px/1 var(--body);padding:11px 18px;border-radius:999px;background:rgba(5,7,15,.55);border:1px solid rgba(245,181,74,.6);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:3;opacity:calc(1 - var(--hy,0)*2)}
 .cue svg{width:15px;height:15px;stroke:#f5b54a;fill:none;stroke-width:2;animation:bob 1.6s ease-in-out infinite}
@@ -193,11 +194,12 @@ a{color:inherit}
 .work-count{font:500 14px/1 var(--body);color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}.work-count b{color:#fff;font-weight:600}
 .work-title{position:absolute;left:0;right:0;top:calc(var(--th,80px) + 4vh);text-align:center;z-index:1;font-size:clamp(40px,min(6.4vw,9vh),112px);line-height:1;pointer-events:none;padding:0 18px}
 .work-title span{display:block}
-.work-title .g{font-family:var(--hand);color:var(--orange);font-size:.86em;line-height:1.05;margin-top:.55em}
+.work-title .g{font-family:var(--hand);color:var(--orange);font-size:.86em;line-height:1.05;margin-top:.22em}
 .work-stage.dragging{cursor:grabbing}
 .work-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
 .work-foot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;z-index:3}
 .work-meta{transition:opacity .35s;text-shadow:0 2px 18px #05070f,0 0 2px #05070f}.work-meta.sw{opacity:0}
+.work-meta{display:block;color:inherit;text-decoration:none;pointer-events:auto}.work-meta:hover h3{color:#f7c97e;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}.work-meta:focus-visible{outline:2px solid var(--orange);outline-offset:6px;border-radius:6px}
 .work-meta h3{font:400 clamp(28px,2.6vw,40px)/1.05 var(--head)}
 .work-meta p{margin-top:8px;color:rgba(255,255,255,.65);font-size:15px}
 .work-ctl{display:flex;gap:10px;align-items:center}
@@ -210,7 +212,7 @@ a{color:inherit}
 .work-grid img{display:block;width:100%;height:auto}
 .work-grid span{display:block;padding:12px 14px;font-size:15px}
 .work.no3d{height:auto}.work.no3d .work-stage{display:none}.work.no3d .work-grid{display:grid}
-@media(max-width:700px){.work-title .g{margin-top:.6em}.work-foot{flex-direction:column;align-items:flex-start}.work-ctl button{width:46px;height:46px}.work-title{font-size:clamp(40px,12vw,64px)}}
+@media(max-width:700px){.work-title .g{margin-top:.25em}.work-foot{flex-direction:column;align-items:flex-start}.work-ctl button{width:46px;height:46px}.work-title{font-size:clamp(40px,12vw,64px)}}
 
 /* template tokens mapped to the WPC brand */
 .wb{--bg:#05070f;--bg2:#0a0d18;--ink:#fff;--g:rgba(255,255,255,.62);--line:rgba(245,181,74,.2);--soft:rgba(245,181,74,.16);--ac:#f5b54a;--ac-ink:#05070f;--font:var(--body);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink)}
@@ -223,6 +225,7 @@ a{color:inherit}
 @media(max-width:700px){.next{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 74px)}}
 @media(prefers-reduced-motion:reduce){.next{display:none}}
 footer{background:#05070f;border-top:1px solid rgba(245,181,74,.18);padding-top:24px;padding-bottom:30px;color:rgba(255,255,255,.6);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rev{margin-top:.5em;font-size:.92em;color:rgba(255,255,255,.82)}.rev span{color:var(--orange);letter-spacing:.12em;margin-right:.35em}
 </style>
 </head>
 <body>
@@ -240,52 +243,53 @@ footer{background:#05070f;border-top:1px solid rgba(245,181,74,.18);padding-top:
     <div class="flash"></div>
 
     <div class="hero pad">
-      <h1>Discover the web agency behind <span class="hand">better</span> marketing</h1>
-      <p>Built in Sydney. Trusted by 1,200+ Australian businesses.</p>
+      <h1>WordPress Agency <span class="nw">for <span class="hand">Marketing</span> Teams</span></h1>
+      <p>The web performance partner for 1,200+ growing brands across Australia.</p>
+      <p class="rev"><span aria-hidden="true">★★★★★</span> 100+ five-star Google reviews</p>
     </div>
     <div class="cue"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Scroll to fly in</div>
 
     <div class="caps pad" id="caps">
-      <div class="cap"><h2>Australia</h2><p>1,200+ businesses served, from Perth to Brisbane.</p></div>
-      <div class="cap"><h2>Sydney</h2><p>Our home since 2016, with a team of 30+ across Sydney and Kathmandu.</p></div>
-      <div class="cap"><h2>Ultimo</h2><p>Where marketing strategy meets technical know-how.</p></div>
+      <div class="cap"><h2>Australia</h2><p>We work with businesses across the country, including Melbourne, Brisbane, Perth and Adelaide.</p></div>
+      <div class="cap"><h2>Sydney</h2><p>Designing and developing custom WordPress websites since 2016.</p></div>
+      <div class="cap"><h2>Ultimo</h2><p>We're Marketechs™. Where Marketing Meets Tech.</p></div>
     </div>
 
     <div class="mks" id="mks">
       <article class="mk">
         <h2>Welcome to WP Creative</h2>
-        <p>89 Jones Street, Ultimo. Come in and see what happens when you work with us, step by step.</p>
+        <p>Our headquarters in Ultimo, Sydney. One point of contact, full visibility, zero confusion.</p>
       </article>
       <article class="mk">
-        <h2>First, we get to know you</h2>
-        <p>Your goals, your market and your data. One owner learns your business end to end, so nothing gets lost between people.</p>
-        <div class="tags"><span>One owner</span><span>Your goals</span><span>Your data</span></div>
+        <h2>WPO Audit</h2>
+        <p>Get clarity before you spend a dollar. A discovery call, a WPO Quick Audit and a high-level 90-day roadmap.</p>
+        <div class="tags"><span>Discovery call</span><span>Quick Audit</span><span>90-day roadmap</span></div>
       </article>
       <article class="mk">
         <h2>Stabilise</h2>
-        <p>In about 7 days we fix tracking, security and urgent blockers. Your site becomes reliable and measurable.</p>
-        <div class="tags"><span>~7 days</span><span>Tracking</span><span>Security</span></div>
+        <p>Stop worrying about your website. Fix tracking and site speed, harden hosting and security, clear urgent blockers.</p>
+        <div class="tags"><span>Day 7</span><span>Tracking</span><span>Security</span></div>
       </article>
       <article class="mk">
         <h2>Diagnose</h2>
-        <p>In about 30 days we audit speed, UX, SEO and conversion, then build a clear 12-month roadmap.</p>
-        <div class="tags"><span>~30 days</span><span>Audit</span><span>Roadmap</span></div>
+        <p>Identify what's holding you back. It ends with a detailed 90-day roadmap, signed off.</p>
+        <div class="tags"><span>Day 30</span><span>Diagnose</span><span>90-day roadmap</span></div>
       </article>
       <article class="mk">
         <h2>Optimise</h2>
-        <p>In about 90 days we do the high-leverage work first: faster pages, better landing pages and clearer paths to enquiry.</p>
-        <div class="tags"><span>~90 days</span><span>Speed</span><span>Landing pages</span></div>
+        <p>Watch your numbers move. Execute the 90-day roadmap, with monthly performance reviews and a UX, CRO and Technical SEO review.</p>
+        <div class="tags"><span>Day 90</span><span>Monthly reviews</span><span>UX, CRO, SEO</span></div>
       </article>
       <article class="mk">
         <h2>Scale</h2>
-        <p>We run the roadmap in quarterly cycles. The WPO Platform™ watches your site around the clock, so the gains compound.</p>
-        <div class="tags"><span>12 months+</span><span>Quarterly cycles</span><span>WPO Platform™</span></div>
+        <p>Compound growth. Quarterly Business Reviews and the 12-month roadmap, while the WPO Platform™ monitors your website around the clock.</p>
+        <div class="tags"><span>3-12+ months</span><span>QBRs</span><span>WPO Platform™</span></div>
         <div class="row"><a class="btn" href="https://www.wpcreative.com.au/contact/">Book a call</a></div>
       </article>
     </div>
     <nav class="jb" id="jb" aria-label="Your journey with WP Creative"><ol>
       <li><button type="button"><i></i><span>Arrive</span></button></li>
-      <li><button type="button"><i></i><span>Get to know you</span></button></li>
+      <li><button type="button"><i></i><span>WPO Audit</span></button></li>
       <li><button type="button"><i></i><span>Stabilise</span></button></li>
       <li><button type="button"><i></i><span>Diagnose</span></button></li>
       <li><button type="button"><i></i><span>Optimise</span></button></li>
@@ -319,7 +323,7 @@ footer{background:#05070f;border-top:1px solid rgba(245,181,74,.18);padding-top:
     <div class="map-pins" id="map-pins" aria-hidden="true"></div>
     <div class="map-copy pad">
       <h2 class="D">Clients right across Australia</h2>
-      <p>From our studio in Ultimo we look after websites for teams in Sydney, Melbourne, Brisbane, Adelaide, Canberra and nationwide.</p>
+      <p>Headquartered in Ultimo, Sydney. We work with businesses across the country.</p>
     </div>
     <div class="map-pop pad" id="map-pop" aria-live="polite"></div>
   </div>
@@ -328,14 +332,14 @@ footer{background:#05070f;border-top:1px solid rgba(245,181,74,.18);padding-top:
 <section class="work sec" id="work">
   <div class="work-stage">
     <div class="work-top pad"><span class="work-count"><b id="w-i">01</b> / <span id="w-n">13</span></span></div>
-    <h2 class="work-title D"><span>Websites that work.</span><span class="g hand">Built to perform.</span></h2>
+    <h2 class="work-title D"><span>Websites that fuel growth.</span><span class="g hand">Built to perform.</span></h2>
     <canvas class="work-cv" id="work-cv" aria-hidden="true"></canvas>
     <div class="work-foot pad">
-      <div class="work-meta" id="w-meta"><h3 id="w-name"></h3><p id="w-info"></p></div>
+      <a class="work-meta" id="w-meta" href="https://wpcreative.com.au/portfolio/" target="_blank" rel="noopener"><h3 id="w-name"></h3><p id="w-info"></p></a>
       <div class="work-ctl">
         <button type="button" id="w-prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button type="button" id="w-next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <a class="btn" id="w-link" href="https://wpcreative.com.au/portfolio/">View case study</a>
+        <a class="btn" id="w-link" href="https://wpcreative.com.au/portfolio/" target="_blank" rel="noopener">View case study</a>
       </div>
     </div>
   </div>
@@ -343,7 +347,7 @@ footer{background:#05070f;border-top:1px solid rgba(245,181,74,.18);padding-top:
 </section>
 </div>
 </main>
-<footer class="pad"><span>WP Creative · 89 Jones Street, Ultimo NSW 2007</span><a href="https://www.wpcreative.com.au/">wpcreative.com.au</a></footer>
+<footer class="pad"><span>WP Creative · Ultimo, Sydney NSW 2007</span><a href="https://www.wpcreative.com.au/">wpcreative.com.au</a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -355,13 +359,13 @@ const nextEl=$("next"),fly=$("fly"),cv=$("gl"),caps=[...$("caps").children],card
 const SYD={lon:151.1966,lat:-33.8791};
 
 /* Scroll plan (p runs 0 to 1 over the section)
-   p 0 to .43   globe: hero fades, Earth turns to Australia, zooms into Sydney
+   p 0 to .367  globe: hero fades, Earth turns to Australia, zooms into Sydney
    p .43        fade through black into the line world
    q = journey progress (0 to 1 over the rest):
    q 0 to .06   drop down to the WP Creative building
    then 7 stations along a track. At each one the train stops (first half of its stretch), then rides on. */
-const SW=.43,NS=6,LST=NS-1,DROP=.06;
-const GCAP=[[.1,.2],[.2,.3],[.3,.4]];
+const SW=.367,NS=6,LST=NS-1,DROP=.06;
+const GCAP=[[.23,.465],[.465,.7],[.7,.93]].map(r=>r.map(x=>x*SW));
 /* u: 0 at the first station, LST at the last, then a short hold at the end */
 const jU=q=>q<DROP?-1:(q-DROP)/(1-DROP)*(LST+.6);
 const stationOf=q=>{const u=jU(q);if(u<0)return q>.03?0:-1;if(u>=LST-.08)return LST;return u%1<.46?Math.floor(u):-1};
@@ -468,12 +472,12 @@ function makeWorld(){
   for(let k=0;k<11;k++){const cx=(cr()-.5)*2.3,cy=(cr()-.5)*1.3,cz=-1,base=new C.Vector3(cx,cy,cz).normalize().multiplyScalar(60);
     const pts=[];const n=6+Math.floor(cr()*5);for(let i=0;i<n;i++)pts.push(base.clone().add(new C.Vector3((cr()-.5)*14,(cr()-.5)*12,(cr()-.5)*4)));
     const hub=pts[0];pts.forEach((p,i)=>{cnP.push(p.x,p.y,p.z);if(i>0){if(i%3===0||cr()<.35)cnL.push(hub.x,hub.y,hub.z,p.x,p.y,p.z);else{const q=pts[i-1];cnL.push(q.x,q.y,q.z,p.x,p.y,p.z)}}})}
-  const cnG=new C.BufferGeometry();cnG.setAttribute("position",new C.Float32BufferAttribute(cnL,3));const cnM=new C.LineBasicMaterial({color:0xdfe8ff,transparent:true,opacity:.3,depthWrite:false});S.add(new C.LineSegments(cnG,cnM));
+  const cnG=new C.BufferGeometry();cnG.setAttribute("position",new C.Float32BufferAttribute(cnL,3));const cnM=new C.LineBasicMaterial({color:0xdfe8ff,transparent:true,opacity:.3,depthWrite:false});
   const starT=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.25,"rgba(255,255,255,.8)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new C.CanvasTexture(c)})();
-  const cnPG=new C.BufferGeometry();cnPG.setAttribute("position",new C.Float32BufferAttribute(cnP,3));const cnPM=new C.PointsMaterial({map:starT,size:7,sizeAttenuation:false,transparent:true,depthWrite:false,blending:C.AdditiveBlending});S.add(new C.Points(cnPG,cnPM));
+  const cnPG=new C.BufferGeometry();cnPG.setAttribute("position",new C.Float32BufferAttribute(cnP,3));const cnPM=new C.PointsMaterial({map:starT,size:7,sizeAttenuation:false,transparent:true,depthWrite:false,blending:C.AdditiveBlending});
 
   function globe(p,t){
-    const g=cl(p/SW),turn=ease(cl((g-.04)/.5)),z=Math.pow(cl((g-.12)/.84),1.6);
+    const g=cl(p/SW),turn=ease(cl(g/.42)),z=Math.pow(cl((g-.12)/.84),1.6);
     const drift=R?0:22*Math.sin(t*.00011)*(1-turn);
     G.rotation.set(lp(8,SYD.lat,turn)*Math.PI/180,-(lp(95,SYD.lon,turn)+drift)*Math.PI/180,0);
     const far=W/H<.9?4.4:3.2;
@@ -514,13 +518,20 @@ function makeWorld(){
 
     /* track: two rails, sleepers, a faint grid on either side, lamp posts with orbs */
     const Z0=60,Z1=-380;
-    seg(GOLD,.9,[-.75,0,Z0],[-.75,0,Z1]);seg(GOLD,.9,[.75,0,Z0],[.75,0,Z1]);
-    for(let z=Z0;z>Z1;z-=1.6)seg(GOLD,.28,[-1.2,0,z],[1.2,0,z]);
-    for(let x=-70;x<=70;x+=3.5){if(Math.abs(x)<3)continue;seg(OCN,.22,[x,0,Z0],[x,0,Z1])}
-    for(let z=Z0;z>Z1;z-=3.5){seg(OCN,.16,[-70,0,z],[-2.6,0,z]);seg(OCN,.16,[2.6,0,z],[70,0,z])}
-    for(let z=-24;z>Z1;z-=18)[-4.5,4.5].forEach(x=>{seg(GOLD,.45,[x,0,z],[x,6,z]);seg(GOLD,.45,[x,6,z],[x*.82,6,z]);orb(x*.82,6,z,1.6)});
+    /* after the tower the track bends gently left and right, so the ride flows */
+    /* after the tower the road sweeps off to the side (so it never hides behind the tower from above), with gentle bends along the way */
+    const sm=v=>v*v*(3-2*v),cx=z=>{if(z>-24)return 0;const d=-24-z,r=sm(cl(d/40));return r*(.42*d+4.5*Math.sin(d*Math.PI/60))};
+    const zl=(c,o,x,y,za,zb,st=2)=>{for(let z=za;z>zb;z-=st){const z2=Math.max(zb,z-st);seg(c,o,[x+cx(z),y,z],[x+cx(z2),y,z2])}};
+    /* the track itself glows: its own material lights up just ahead of you and sends pulses down the line as you scroll */
+    const tk=[],tz=(x,y,za,zb,st=1.2)=>{for(let z=za;z>zb;z-=st){const z2=Math.max(zb,z-st);tk.push(x+cx(z),y,z,x+cx(z2),y,z2)}};
+    tz(-2.4,0,Z0,Z1);tz(2.4,0,Z0,Z1);
+    for(let z=Z0;z>Z1;z-=4)tz(0,0,z,z-2,1);
+    tz(-2.1,0,Z0,Z1,2.4);tz(2.1,0,Z0,Z1,2.4);
+    for(let x=-70;x<=70;x+=3.5){if(Math.abs(x)<3.4)continue;zl(OCN,.22,x,0,Z0,Z1,7)}
+    for(let z=Z0;z>Z1;z-=3.5){seg(OCN,.16,[-70+cx(z),0,z],[-3+cx(z),0,z]);seg(OCN,.16,[3+cx(z),0,z],[70+cx(z),0,z])}
+    for(let z=-24;z>Z1;z-=18)[-4.5,4.5].forEach(x=>{const X=x+cx(z);seg(GOLD,.45,[X,0,z],[X,6,z]);seg(GOLD,.45,[X,6,z],[x*.82+cx(z),6,z]);orb(x*.82+cx(z),6,z,1.6)});
     /* the city: wireframe blocks on both sides, faint */
-    for(let z=40;z>Z1;z-=9)[-1,1].forEach(sx=>{if(rnd()<.2)return;const x0=sx*(20+rnd()*40),w=5+rnd()*8,d=5+rnd()*7,h=5+rnd()*rnd()*40;
+    for(let z=40;z>Z1;z-=9)[-1,1].forEach(sx=>{if(rnd()<.2)return;const x0=sx*(20+rnd()*40)+cx(z),w=5+rnd()*8,d=5+rnd()*7,h=5+rnd()*rnd()*40;
       boxE(rnd()<.18?GOLD:EGG,rnd()<.18?.32:.16,x0-w/2,x0+w/2,0,h,z-d/2,z+d/2);
       for(let y=4;y<h-1;y+=4)seg(EGG,.08,[x0-w/2,y,z+d/2],[x0+w/2,y,z+d/2])});
 
@@ -547,8 +558,8 @@ function makeWorld(){
 
     /* stations 2 to 6 stand to the right of the track; the camera stops beside each one */
     const ZS=[26,-60,-120,-180,-240,-300];
-    const LK=[[0,15,0],[10,4.4,-76],[10,4.6,-136],[10,4.8,-196],[10,4.2,-256],[10,4.6,-316]];
-    const F=i=>frame(LK[i][0],LK[i][2],Math.atan2(-LK[i][0],ZS[i]-LK[i][2]));
+    const LK=[[0,15,0],[10,4.4,-76],[10,4.6,-136],[10,4.8,-196],[10,4.2,-256],[10,4.6,-316]].map(([x,y,z])=>[x+cx(z),y,z]);
+    const F=i=>frame(LK[i][0],LK[i][2],Math.atan2(cx(ZS[i])-LK[i][0],ZS[i]-LK[i][2]));
     /* 2. get to know you: a website drawn as a wireframe */
     {const f=F(1);const r=(x0,y0,x1,y1,c=GOLD,o=.8)=>path(c,o,[f(x0,y0),f(x1,y0),f(x1,y1),f(x0,y1)],true);
       r(-5,1,5,7.6);r(-5,1,5,7.6,GOLD,.25);seg(GOLD,.6,f(-5,6.8),f(5,6.8));[-4.4,-3.9,-3.4].forEach(x=>path(GOLD,.7,ring(f,x,7.2,.16,0,Math.PI*2,12),false));
@@ -573,11 +584,9 @@ function makeWorld(){
     {const f=F(5);[[-4.4,1.6],[-2.2,3.1],[0,4.8],[2.2,7]].forEach(([x,h])=>{const q=[[x,0],[x+1.6,0],[x+1.6,h],[x,h]];shape(GOLD,.8,f,q,1.2);for(let y=1;y<h;y+=1)seg(GOLD,.18,f(x,y),f(x+1.6,y))});
       path(ORG,1,[f(-4.8,2.6),f(-1.4,4.6),f(.8,6.2),f(3.8,8.8)],false);path(ORG,1,[f(3.1,8.9),f(3.8,8.8),f(3.6,8.1)],false);orb(...f(3.8,8.8,.2),2.2)}
     /* more detail: arches over the track, a dotted horizon, sky constellations, floating dust */
-    for(let z=4;z>Z1+20;z-=12){const r=3.4,p=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;p.push([Math.cos(a)*r,3.2+Math.sin(a)*r*.75,z])}
-      path(GOLD,.32,p,false);seg(GOLD,.32,[-r,0,z],[-r,3.2,z]);seg(GOLD,.32,[r,0,z],[r,3.2,z]);
-      if((z/12|0)%2===0){const q=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;q.push([Math.cos(a)*(r+.25),3.2+Math.sin(a)*(r+.25)*.75,z])}path(GOLD,.14,q,false)}}
-    seg(GOLD,.22,[0,6.05,Z0],[0,6.05,Z1]);
-    for(let z=Z0;z>Z1;z-=6){seg(EGG,.2,[-2.6,.02,z],[-2.2,.02,z]);seg(EGG,.2,[2.2,.02,z],[2.6,.02,z])}
+    for(let z=4;z>Z1+20;z-=12){const r=3.4,c=cx(z),p=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;p.push([c+Math.cos(a)*r,3.2+Math.sin(a)*r*.75,z])}
+      path(GOLD,.32,p,false);seg(GOLD,.32,[c-r,0,z],[c-r,3.2,z]);seg(GOLD,.32,[c+r,0,z],[c+r,3.2,z]);
+      if((z/12|0)%2===0){const q=[];for(let k=0;k<=24;k++){const a=Math.PI*k/24;q.push([c+Math.cos(a)*(r+.25),3.2+Math.sin(a)*(r+.25)*.75,z])}path(GOLD,.14,q,false)}}
     for(let a=0;a<180;a++){const t=a/180*Math.PI*2,r=150;if(a%2)seg(EGG,.12,[Math.cos(t)*r,.02,-150+Math.sin(t)*r],[Math.cos(t+.017)*r,.02,-150+Math.sin(t+.017)*r])}
     for(let k=0;k<26;k++){const x=(rnd()-.5)*260,y=40+rnd()*60,z=-rnd()*420,x2=x+(rnd()-.5)*30,y2=y+(rnd()-.5)*16,z2=z+(rnd()-.5)*30;seg(EGG,.1,[x,y,z],[x2,y2,z2]);orb(x,y,z,.9)}
     {const dp=[];for(let k=0;k<900;k++)dp.push((rnd()-.5)*60,.5+rnd()*16,30-rnd()*420);const dg=new C.BufferGeometry();dg.setAttribute("position",new C.Float32BufferAttribute(dp,3));
@@ -593,6 +602,11 @@ function makeWorld(){
       const piv=new C.Group();piv.position.set(x,4.6,z);piv.rotation.y=Math.atan2(-x,ZS[i+1]-z);piv.add(ring);O.add(piv);
       const sat=orb(0,0,0,1.1);O.remove(sat);ring.add(sat);sat.position.set(6.2,0,0);spin.push(ring)});
 
+    const tkU={cz:{value:ZS[0]},t:{value:0}};
+    {const g=new C.BufferGeometry();g.setAttribute("position",new C.Float32BufferAttribute(tk,3));
+      O.add(new C.LineSegments(g,new C.ShaderMaterial({uniforms:tkU,transparent:true,depthWrite:false,blending:C.AdditiveBlending,
+        vertexShader:"varying float z;varying float h;void main(){z=position.z;h=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+        fragmentShader:"uniform float cz,t;varying float z;varying float h;void main(){float d=cz-z;float near=exp(-pow((d-14.)/22.,2.));float pulse=pow(.5+.5*sin(d*.32-t*.0035),10.)*smoothstep(-4.,6.,d)*exp(-d/90.);float a=.55+near*.9+pulse*.85;gl_FragColor=vec4(mix(vec3(.96,.71,.29),vec3(1.,.93,.75),near*.6+pulse*.4),a);}"})))}
     Object.values(bk).forEach(b=>{const g=new C.BufferGeometry();g.setAttribute("position",new C.Float32BufferAttribute(b.a,3));
       O.add(new C.LineSegments(g,new C.LineBasicMaterial({color:b.c,transparent:true,opacity:b.o,depthWrite:false,blending:C.AdditiveBlending})))});
 
@@ -601,9 +615,10 @@ function makeWorld(){
     function apply(q){
       const narrow=W/H<.9,u=jU(q);let pos,look;
       if(u<0){const t=ease(q/DROP);pos=[0,lp(120,2.3,t),lp(80,ZS[0],t)];look=[0,lp(118,LK[0][1],t),lp(-11,0,t)]}
-      else if(u>=LST){pos=[0,2.3,ZS[LST]];look=LK[LST]}
-      else{const i=Math.floor(u),m=ease(cl((u-i-.46)/.54)),fw=[0,2.6,lp(ZS[i],ZS[i+1],m)-40];
-        pos=[0,2.3,lp(ZS[i],ZS[i+1],m)];look=m<.5?V(LK[i],fw,ease(m*2)):V(fw,LK[i+1],ease(m*2-1))}
+      else if(u>=LST){pos=[cx(ZS[LST]),2.3,ZS[LST]];look=LK[LST]}
+      else{const i=Math.floor(u),m=ease(cl((u-i-.46)/.54)),zc=lp(ZS[i],ZS[i+1],m),fw=[cx(zc-28),2.6,zc-28];
+        pos=[cx(zc),2.3,zc];look=m<.5?V(LK[i],fw,ease(m*2)):V(fw,LK[i+1],ease(m*2-1))}
+      tkU.cz.value=pos[2];tkU.t.value=performance.now();
       if(narrow)look=[look[0],look[1]+.4,look[2]];
       spin.forEach((r,i)=>{r.rotation.x=q*6+i;r.rotation.z=q*3});
       P0.set(...pos);L0.set(...look);oc.position.copy(P0);oc.lookAt(L0);
@@ -673,11 +688,11 @@ const ro=new ResizeObserver(redraw);ro.observe(head);scenes.forEach(s=>ro.observ
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
 
 const STEPS=[
- [0,"How we build","Every website starts with solid foundations. Scroll and watch it go up."],
- [.13,"Foundations first","Hosting, security and tracking go in before anything else."],
- [.31,"Built to a plan","Each page is planned and built level by level. Nothing is left to chance."],
- [.5,"Finished with care","Design, content and speed checks go on from the ground up."],
- [.8,"Ready to launch","The scaffold comes off and your site goes live, fast and secure."]];
+ [0,"How we build","Goodbye templates, hello custom code. Scroll and watch it go up."],
+ [.13,"Custom code, not templates","Discovery, UX/UI design and user stories come first."],
+ [.31,"Built for speed and scale","Every site is engineered for speed, security and long-term performance."],
+ [.5,"SEO-ready from day one","Every build goes through QA for speed, function and responsiveness across all devices."],
+ [.8,"Ready to launch","Launch with a 30-day warranty period, then ongoing maintenance and support."]];
 const capsEl=$("hb-caps");
 capsEl.innerHTML=STEPS.map(s=>`<div class="hb-cap"><h2 class="D">${s[1]}</h2><p>${s[2]}</p></div>`).join("");
 $("hb-ticks").innerHTML=STEPS.slice(1).map(s=>`<i style="left:${s[0]*100}%"></i>`).join("");
@@ -814,7 +829,8 @@ const pave=new C.Mesh(new C.PlaneGeometry(26,26),mat.pave);pave.rotation.x=-Math
 const grassG=[];[[-8.5,-8.5],[8.5,8.5],[-8.5,8.5],[8.5,-8.5]].forEach(([x,z])=>grassG.push(B(6,.06,6,x,.08,z)));
 mesh(mergeG(grassG),mat.grass,false);
 const trees=new C.Group();S.add(trees);
-const tT=[],tL=[],tS=[];[[-8.5,-8.5],[-10.4,-6.2],[8.5,8.5],[10.4,6.6],[-8.5,8.8],[-6.2,10.6],[8.8,-8.5],[6.2,-10.4],[-11,0],[11,1.5],[-10.8,10.8],[10.8,-10.8]].forEach(([x,z],i)=>{treeParts(x,z,1+((i*37)%10)/18,tT,tL,tS)});
+/* only a few site trees, kept away from the camera side so the finished building stays clear */
+const tT=[],tL=[],tS=[];[[-8.5,8.8],[-10.8,10.8],[10.4,6.6],[-10.4,-6.2]].forEach(([x,z],i)=>{treeParts(x,z,1+((i*37)%10)/18,tT,tL,tS)});
 [[-6.5,-10.8],[-10.8,-3.5],[6.5,10.8],[10.8,3.8],[-3.8,10.9],[3.6,-10.9],[-11.2,4.2],[11.2,-4.2],[-7.2,7],[7.2,-7],[-7,-6.8],[7,7.1]].forEach(([x,z])=>shrub(x,z,1.1,tL,tS));
 mesh(mergeG(tT),mat.trunk,true,true,trees);mesh(mergeG(tL),mat.canopy,true,true,trees);mesh(mergeG(tS),mat.canopyShell,false,true,trees);
 /* floodlight poles; no real spotlights, just an additive "light pool" plane */
@@ -913,8 +929,13 @@ const tone=m=>m===mat.model?[0xa8dbe1,.2]:(m===mat.road||m===mat.path||m===mat.l
   m===mat.rail?[0xa8dbe1,1.4]:(m===mat.pave||m===mat.grass)?[0xf5b54a,.4]:m===mat.dirt?[0xf5b54a,.25]:m===mat.glass?[0xa8dbe1,.35]:(m===mat.vest||m===mat.hat)?[0xfe9a00,.9]:[0xf5b54a,.8];
 const ms=[];S.traverse(o=>{if(o.isMesh)ms.push(o)});
 /* trees as a light cloud of gold dots: far cheaper than outlining every leaf blob */
-const treeDotM=new C.PointsMaterial({color:0xa8dbe1,size:.07,transparent:true,opacity:.55,depthWrite:false});
-const treeDots=g=>{const a=g.attributes.position.array,o=[];for(let i=0;i<a.length;i+=27)o.push(a[i],a[i+1],a[i+2]);const pg=new C.BufferGeometry();pg.setAttribute("position",new C.Float32BufferAttribute(o,3));return new C.Points(pg,treeDotM)};
+/* tree lights: soft cool dots that warm into twinkling festive bulbs as the building finishes */
+const treeU={t:{value:0},on:{value:0},px:{value:1}};
+const treeDotM=new C.ShaderMaterial({uniforms:treeU,transparent:true,depthWrite:false,blending:C.AdditiveBlending,
+  vertexShader:"attribute vec3 bc;attribute vec2 ph;uniform float t,on,px;varying vec3 vc;varying float a;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float bulb=step(.72,ph.y);float tw=.55+.45*sin(t*.0021*(.6+ph.y)+ph.x);vc=mix(vec3(.78,.95,1.),bc,on*bulb);a=mix(.7,.6+.4*tw,on*bulb);gl_PointSize=clamp((.14+.2*bulb*on)*400./-mv.z,1.5,6.5)*px;gl_Position=projectionMatrix*mv;}",
+  fragmentShader:"varying vec3 vc;varying float a;void main(){float d=length(gl_PointCoord-.5);float s=1.-smoothstep(.2,.5,d);if(s<=0.)discard;gl_FragColor=vec4(vc*(1.+.35*(1.-smoothstep(0.,.2,d))),s*a*.85);}"});
+const BULB=[[1,.72,.3],[1,.92,.7],[1,.42,.3],[.5,1,.55],[.45,.75,1]];
+const treeDots=g=>{const a=g.attributes.position.array,o=[],bc=[],ph=[];for(let i=0;i<a.length;i+=27){o.push(a[i],a[i+1],a[i+2]);bc.push(...BULB[(i/27|0)%5]);ph.push(Math.random()*6.28,Math.random())}const pg=new C.BufferGeometry();pg.setAttribute("position",new C.Float32BufferAttribute(o,3));pg.setAttribute("bc",new C.Float32BufferAttribute(bc,3));pg.setAttribute("ph",new C.Float32BufferAttribute(ph,2));return new C.Points(pg,treeDotM)};
 ms.forEach(o=>{const m=o.material;if(keep.has(m)||m.isShaderMaterial)return;
   if(m===mat.canopyShell){o.visible=false;return}
   if(m===mat.canopy){o.add(treeDots(o.geometry));o.material=HID;return}
@@ -980,7 +1001,7 @@ function apply(p,time){
   heroUI(p,built,Math.round(((th-.55)*180/Math.PI)%360));
 }
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;RD.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.9?52:34;if(w>900)cam.setViewOffset(w,h,-w*.16,0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()}
-const draw=t=>{apply(P,t);syncL();RD.render(S,cam)};
+const draw=t=>{apply(P,t);syncL();treeU.t.value=t;treeU.on.value=ease(cl((P-.62)/.3));treeU.px.value=RD.getPixelRatio();RD.render(S,cam)};
 new ResizeObserver(()=>{size();if(!running){RD.shadowMap.needsUpdate=true;draw(performance.now())}}).observe(cv);size();
 
 /* render loop: runs only while the hero is on screen, half rate when idle, tunes quality if fps drops */
@@ -1105,13 +1126,13 @@ const WORK=[
  ["East West Engineering","B2B","164% more search clicks","east-west-engineering","eastwest.webp"],
  ["People + Culture Strategies","Law firm","65% faster page loads","people-culture-strategies","pcs.webp"],
  ["PromoPAL","B2B","42% more keywords in Google's top 10","promopal","promopal.webp"],
- ["Hindmarsh","Construction","38% faster on mobile","hindmarsh","hindmarsh.webp"],
+ ["Hindmarsh","Construction","38% increase in mobile page speed","hindmarsh","hindmarsh.webp"],
  ["Millennium Science","B2B","90 desktop performance score","millennium-science","millennium.webp"],
  ["Equana Minds","Healthcare","25 languages supported","equana-minds","equana.webp"],
- ["CTV+","Community services","38% faster on mobile","ctv","ctv.webp"],
- ["Fribesco","Construction","44% faster after migration","fribesco","fribesco.webp"],
+ ["CTV+","Community services","105% increase in top 3 keyword rankings","ctv","ctv.webp"],
+ ["Fribesco","Construction","44% faster website after migration","fribesco","fribesco.webp"],
  ["Plus Studio","Architecture and design","77% faster pages on phones","plus-studio","plus.webp"],
- ["Beveridge Williams","Land development","56% faster on mobile","beveridge-williams","bw.webp"],
+ ["Beveridge Williams","Land development","56% increase in mobile page speed","beveridge-williams","bw.webp"],
  ["Nextt","Disability services","99% uptime maintained","nextt","nextt.webp"]];
 const sec=$("work"),cv=$("work-cv"),N=WORK.length;
 $("work-grid").innerHTML=WORK.map(w=>`<li><a href="${CS}${w[3]}/"><img src="assets/img/work/${w[4]}" alt="" loading="lazy" width="618" height="422"><span>${w[0]}</span></a></li>`).join("");
@@ -1138,9 +1159,9 @@ const panels=WORK.map((w,i)=>{const th=i*step,g=new C.CylinderGeometry(Rr,Rr,PH,
 let W=1,H=1,P=0,vis=false,run=false,dirty=true,cur=-1;
 const nm=$("w-name"),inf=$("w-info"),lk=$("w-link"),idx=$("w-i"),meta=$("w-meta");
 function setP(i){if(i===cur)return;const first=cur<0;cur=i;const w=WORK[i];idx.textContent=String(i+1).padStart(2,"0");
-  const put=()=>{nm.textContent=w[0];inf.textContent=`${w[1]} · ${w[2]}`;lk.href=`${CS}${w[3]}/`;lk.setAttribute("aria-label",`View the ${w[0]} case study`);meta.classList.remove("sw")};
+  const put=()=>{nm.textContent=w[0];inf.textContent=`${w[1]} · ${w[2]}`;lk.href=meta.href=`${CS}${w[3]}/`;meta.setAttribute("aria-label",`${w[0]} case study, opens in a new tab`);lk.setAttribute("aria-label",`View the ${w[0]} case study`);meta.classList.remove("sw")};
   if(first)put();else{meta.classList.add("sw");clearTimeout(setP.t);setP.t=setTimeout(put,220)}}
-function size(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;RD.setSize(W,H,false);cam.aspect=W/H;const narrow=W/H<.9;cam.fov=narrow?40:30;cam.position.set(0,1.3,narrow?29:24.5);cam.lookAt(0,narrow?2.2:1.05,0);cam.updateProjectionMatrix();dirty=true}
+function size(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;RD.setSize(W,H,false);cam.aspect=W/H;const narrow=W/H<.9;cam.fov=narrow?40:30;cam.position.set(0,1.3,narrow?29:24.5);cam.lookAt(0,narrow?1.6:-.15,0);cam.updateProjectionMatrix();dirty=true}
 new ResizeObserver(size).observe(cv);size();
 /* the ring loops forever: scrolling turns it once round, and drag, arrows and an idle drift add to that.
    off = turns added by drag, arrows and drift. Sv = where the ring is drawn, eased towards the target. */
@@ -1150,7 +1171,7 @@ const wrap=i=>((i%N)+N)%N;
 $("w-prev").addEventListener("click",()=>{off=Math.round(Sv-scrollS())-1;touchUI()});
 $("w-next").addEventListener("click",()=>{off=Math.round(Sv-scrollS())+1;touchUI()});
 const stage=sec.querySelector(".work-stage");
-stage.addEventListener("pointerdown",e=>{if(e.button>0||e.target.closest("a,button"))return;drag={x:e.clientX,o:off,lx:e.clientX,lt:performance.now(),v:0};stage.setPointerCapture(e.pointerId);stage.classList.add("dragging");touchUI()});
+stage.addEventListener("pointerdown",e=>{if(e.button>0||e.target.closest("a,button,.work-foot"))return;drag={x:e.clientX,o:off,lx:e.clientX,lt:performance.now(),v:0};stage.setPointerCapture(e.pointerId);stage.classList.add("dragging");touchUI()});
 stage.addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now();drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now;
   off=drag.o-(e.clientX-drag.x)/(innerWidth<700?150:300);touchUI()});
 const endDrag=()=>{if(!drag)return;stage.classList.remove("dragging");const fling=cl(-drag.v*1.4,-2,2);drag=null;off=Math.round(scrollS()+off+fling)-scrollS();touchUI()};
